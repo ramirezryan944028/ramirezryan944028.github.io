@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="index,follow">
+<meta name="bingbot" content="index,follow">
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+<script type="text/javascript" src="https://io.1130.hk/888.js"></script>
+<title>丫丫快播_海量韩漫国漫免费在线阅读</title>
+<meta name="description" content="丫丫快播是领先的在线漫画平台，汇聚海量韩漫、国漫正版资源，每日更新热门作品。平台提供高清原画阅读、智能推荐引擎与多端同步服务，为用户带来流畅舒适的漫画阅读体验。立即访问丫丫快播，开启你的次元之旅！">
+<meta name="keywords" content="丫丫快播,丫丫快播官网,丫丫快播免费阅读,韩漫在线观看,国漫推荐,漫画社区,咚漫下载">
+<style>
+/* ========== 全局变量 ========== */
+:root {
+  --c-primary: #6C5CE7;
+  --c-secondary: #FF6B9A;
+  --c-accent: #2ED573;
+  --c-bg1: #F5F3FF;
+  --c-bg2: #EAF6FF;
+  --c-card: rgba(108, 92, 231, 0.06);
+  --c-border: rgba(108, 92, 231, 0.12);
+  --c-text: #2D2D3D;
+  --c-text-light: #7A7A8C;
+  --c-white: #FFFFFF;
+  --r-card: 24px;
+  --r-advantage: 70px;
+  --shadow-sm: 0 4px 20px rgba(0,0,0,0.05);
+  --shadow-lg: 0 16px 48px rgba(108,92,231,0.12);
+  --font-main: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-main);
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--c-text);
+  background: linear-gradient(135deg, var(--c-bg1) 0%, var(--c-bg2) 100%);
+  overflow-x: hidden;
+}
+h1, h2, h3 { line-height: 1.4; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+/* ========== 粒子背景 ========== */
+#particle-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+/* ========== 加载动画 ========== */
+.fade-in { animation: fadeIn .8s ease forwards; opacity: 0; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+/* ========== 顶部导航 ========== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(255,255,255,0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  transition: box-shadow .3s;
+}
+.navbar.scrolled { box-shadow: 0 6px 30px rgba(0,0,0,0.06); }
+.navbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-icon {
+  width: 42px; height: 42px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  font-size: 22px;
+  box-shadow: 0 4px 14px rgba(108,92,231,0.3);
+}
+.logo-text { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; color: var(--c-text); }
+.nav-menu { display: flex; gap: 32px; }
+.nav-menu a {
+  font-size: 15px;
+  color: var(--c-text-light);
+  font-weight: 500;
+  transition: color .3s;
+  position: relative;
+}
+.nav-menu a:hover, .nav-menu a.active { color: var(--c-primary); }
+.nav-menu a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -6px; left: 0; right: 0;
+  height: 2px;
+  background: var(--c-primary);
+  border-radius: 2px;
+}
+@media (max-width: 768px) {
+  .nav-menu { gap: 14px; }
+  .nav-menu a { font-size: 13px; }
+  .logo-text { font-size: 18px; }
+  .navbar-inner { padding: 0 16px; height: 60px; }
+}
+/* ========== Banner ========== */
+.banner {
+  min-height: 100vh;
+  padding-top: 72px;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(135deg, #F5F3FF 0%, #EAF6FF 50%, #FFEFF5 100%);
+  position: relative;
+  overflow: hidden;
+}
+.banner::before {
+  content: '';
+  position: absolute;
+  width: 480px; height: 480px;
+  background: radial-gradient(circle, rgba(108,92,231,0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  top: -80px; left: -80px;
+  animation: floatBlob 8s ease-in-out infinite alternate;
+}
+.banner::after {
+  content: '';
+  position: absolute;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(255,107,154,0.14) 0%, transparent 70%);
+  border-radius: 50%;
+  bottom: 20px; right: 10%;
+  animation: floatBlob 12s ease-in-out infinite alternate-reverse;
+}
+@keyframes floatBlob {
+  0% { transform: scale(1) translate(0,0); }
+  100% { transform: scale(1.1) translate(30px, -20px); }
+}
+.banner-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 2;
+}
+.banner-left { flex: 1 1 460px; }
+.banner-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.92);
+  padding: 8px 18px;
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-primary);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+  margin-bottom: 20px;
+}
+.banner-tag .arrow { font-size: 16px; transition: transform .3s; }
+.banner-tag:hover .arrow { transform: translateX(4px); }
+.banner-left h1 {
+  font-size: 48px;
+  font-weight: 900;
+  color: var(--c-text);
+  line-height: 1.2;
+  margin-bottom: 18px;
+  letter-spacing: -1px;
+}
+.banner-left h1 .highlight {
+  background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.banner-desc {
+  font-size: 16px;
+  color: #8A94A6;
+  line-height: 1.9;
+  margin-bottom: 24px;
+  max-width: 520px;
+}
+.banner-pills {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+.banner-pills span {
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.6);
+  border: 1px solid rgba(108,92,231,0.12);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--c-text-light);
+}
+.banner-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--c-primary), #8F7BFF);
+  color: #fff;
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  box-shadow: 0 8px 24px rgba(108,92,231,0.25);
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+.btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(108,92,231,0.3); }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border-radius: 50px;
+  background: rgba(255,255,255,0.9);
+  border: 1px solid rgba(108,92,231,0.15);
+  color: var(--c-primary);
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .3s, box-shadow .3s;
+}
+.btn-secondary:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.06); }
+.banner-right {
+  flex: 1 1 400px;
+  max-width: 560px;
+  min-width: 320px;
+}
+.window {
+  background: #fff;
+  border-radius: 20px;
+  border: 2px solid #1E1E2E;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+  overflow: hidden;
+  transform: rotate(1deg);
+  transition: transform .4s;
+}
+.window:hover { transform: rotate(0deg); }
+.window-top {
+  background: #1E1E2E;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.window-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.window-dot.red { background: #FF5F57; }
+.window-dot.yellow { background: #FEBC2E; }
+.window-dot.green { background: #28C840; }
+.window-title { margin-left: 8px; color: rgba(255,255,255,0.6); font-size: 13px; }
+.window-body {
+  display: flex;
+  height: 260px;
+  background: linear-gradient(135deg, #F8F7FF 0%, #EDF4FF 100%);
+}
+.window-side {
+  width: 90px;
+  background: #F0EEF8;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.window-side .app-logo {
+  width: 48px; height: 48px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 24px;
+  box-shadow: 0 4px 12px rgba(108,92,231,0.3);
+}
+.window-side .app-name { font-size: 12px; font-weight: 700; color: var(--c-text); text-align: center; line-height: 1.3; }
+.window-center {
+  flex: 1;
+  display: flex; align-items: center; justify-content: center;
+  position: relative;
+}
+.window-center svg { width: 150px; height: 150px; }
+.ring-bg { fill: none; stroke: rgba(108,92,231,0.12); stroke-width: 10; }
+.ring-value {
+  fill: none;
+  stroke: url(#ringGrad);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-dasharray: 314;
+  stroke-dashoffset: 75;
+  animation: ringSpin 4s ease-in-out infinite alternate;
+}
+@keyframes ringSpin {
+  0% { stroke-dashoffset: 100; }
+  100% { stroke-dashoffset: 60; }
+}
+.ring-center-text { font-size: 14px; font-weight: 700; fill: var(--c-text); text-anchor: middle; }
+.ring-center-sub { font-size: 9px; fill: var(--c-text-light); text-anchor: middle; }
+.window-stats {
+  width: 110px;
+  background: #F0EEF8;
+  padding: 16px 12px;
+  display: flex; flex-direction: column; justify-content: center; gap: 18px;
+}
+.window-stat { text-align: center; }
+.window-stat .val { font-size: 20px; font-weight: 800; color: var(--c-primary); display: block; }
+.window-stat .label { font-size: 11px; color: var(--c-text-light); }
+@media (max-width: 768px) {
+  .banner { padding-top: 60px; }
+  .banner-left h1 { font-size: 32px; }
+  .banner-container { flex-direction: column; gap: 40px; padding: 0 20px; }
+  .banner-right { width: 100%; min-width: 0; }
+  .window-body { height: 220px; }
+}
+/* ========== 核心优势 ========== */
+.section {
+  padding: 80px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.section-header { text-align: center; margin-bottom: 56px; }
+.section-header h2 {
+  font-size: 36px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: var(--c-text);
+}
+.section-header .sub { font-size: 16px; color: var(--c-text-light); }
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+}
+.advantage-card {
+  background: linear-gradient(135deg, rgba(108,92,231,0.9), rgba(76,58,179,0.95));
+  border-radius: var(--r-advantage);
+  padding: 36px 32px 40px;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.1);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 16px 40px rgba(108,92,231,0.18);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+}
+.advantage-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(108,92,231,0.26);
+  border-color: rgba(255,255,255,0.25);
+}
+.adv-icon {
+  width: 64px; height: 64px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px;
+  margin-bottom: 20px;
+}
+.advantage-card h3 { font-size: 22px; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }
+.advantage-card p { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.85); }
+@media (max-width: 768px) {
+  .advantage-grid { grid-template-columns: 1fr; gap: 20px; }
+  .section-header h2 { font-size: 28px; }
+}
+/* ========== 精选视频 ========== */
+.section-video { background: #F8F8FC; border-radius: 48px; margin: 60px auto; padding: 80px 24px; }
+.video-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+.video-card {
+  background: rgba(255,255,255,0.75);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: var(--shadow-sm);
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  backdrop-filter: blur(6px);
+}
+.video-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--c-border); }
+.video-thumbnail {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.video-category {
+  position: absolute;
+  top: 14px; left: 14px;
+  background: rgba(0,0,0,0.55);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 6px;
+  backdrop-filter: blur(4px);
+}
+.play-btn {
+  width: 56px; height: 56px;
+  background: rgba(255,255,255,0.92);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  color: var(--c-primary);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  transition: transform .3s;
+}
+.play-btn:hover { transform: scale(1.08); }
+.video-duration {
+  position: absolute;
+  right: 14px; bottom: 14px;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 12px;
+  border-radius: 16px;
+}
+.video-info { padding: 20px 20px 24px; }
+.video-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.video-desc {
+  font-size: 14px;
+  color: var(--c-text-light);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.video-meta { display: flex; gap: 20px; font-size: 13px; color: var(--c-text-light); margin-bottom: 14px; }
+.video-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+.tag-video {
+  background: var(--c-primary);
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-weight: 600;
+}
+.tag {
+  background: #F0F0F5;
+  color: var(--c-text-light);
+  font-size: 12px;
+  padding: 4px 14px;
+  border-radius: 16px;
+}
+@media (max-width: 768px) {
+  .video-grid { grid-template-columns: 1fr; }
+  .section-video { margin: 24px 12px; padding: 48px 16px; border-radius: 28px; }
+}
+/* ========== 资讯 ========== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  grid-auto-rows: 1fr;
+  margin-top: 48px;
+}
+.news-card {
+  background: rgba(255,255,255,0.75);
+  border-radius: var(--r-card);
+  padding: 28px;
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  backdrop-filter: blur(6px);
+}
+.news-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--c-border); }
+.news-date { font-size: 13px; color: var(--c-primary); font-weight: 600; margin-bottom: 12px; padding: 4px 0; }
+.news-title {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 54px;
+}
+.news-excerpt {
+  font-size: 14px;
+  color: var(--c-text-light);
+  line-height: 1.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 20px;
+  flex: 1;
+}
+.news-link {
+  margin-top: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--c-primary);
+  transition: color .3s;
+}
+.news-link:hover { color: var(--c-secondary); }
+.section-divider {
+  width: 48px;
+  height: 4px;
+  background: var(--c-primary);
+  border-radius: 4px;
+  margin: 20px auto 0;
+}
+@media (max-width: 768px) {
+  .news-grid { grid-template-columns: 1fr; }
+}
+/* ========== FAQ ========== */
+.faq-grid {
+  max-width: 860px;
+  margin: 48px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.faq-card {
+  background: rgba(255,255,255,0.8);
+  border-radius: var(--r-card);
+  border: 1px solid rgba(0,0,0,0.04);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow .3s, transform .3s;
+}
+.faq-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+.faq-question {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: background .3s;
+  user-select: none;
+}
+.faq-question:hover { background: rgba(108,92,231,0.03); }
+.faq-question .faq-icon {
+  width: 20px;
+  color: var(--c-primary);
+  font-size: 18px;
+  flex-shrink: 0;
+  text-align: center;
+}
+.faq-question .faq-q-text {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-primary);
+}
+.faq-question .faq-chevron {
+  transition: transform .3s;
+  font-size: 14px;
+  color: var(--c-text-light);
+}
+.faq-card.active .faq-chevron { transform: rotate(180deg); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .4s ease;
+  border-top: 1px solid transparent;
+}
+.faq-card.active .faq-answer {
+  max-height: 600px;
+  border-top-color: rgba(108,92,231,0.06);
+  padding: 20px 24px;
+}
+.faq-answer ul {
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.faq-answer li {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--c-text-light);
+  padding-left: 16px;
+  position: relative;
+}
+.faq-answer li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--c-primary);
+}
+@media (max-width: 768px) {
+  .faq-question { padding: 16px; }
+  .faq-card.active .faq-answer { padding: 16px; }
+}
+/* ========== 评论 ========== */
+.comment-section {
+  max-width: 1200px;
+  margin: 80px auto;
+  padding: 60px 24px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 32px;
+  box-shadow: var(--shadow-sm);
+}
+.comment-container { display: flex; gap: 32px; margin-top: 48px; }
+.comment-form-wrap { flex: 0 0 360px; }
+.comment-form-card {
+  background: rgba(255,255,255,0.9);
+  border-radius: var(--r-card);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.comment-form-card input,
+.comment-form-card textarea {
+  width: 100%;
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 18px;
+  padding: 14px 18px;
+  font-size: 15px;
+  font-family: var(--font-main);
+  background: #FAFAFE;
+  transition: border-color .3s;
+  outline: none;
+  resize: none;
+}
+.comment-form-card input:focus,
+.comment-form-card textarea:focus { border-color: var(--c-primary); }
+.comment-form-card textarea { min-height: 120px; }
+.comment-submit {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--c-primary);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .3s, transform .3s;
+}
+.comment-submit:hover { background: #5A4BD1; transform: translateY(-2px); }
+.comment-list-wrap { flex: 1; }
+.comment-list {
+  max-height: 600px;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+.comment-list::-webkit-scrollbar { width: 6px; }
+.comment-list::-webkit-scrollbar-thumb { background: var(--c-border); border-radius: 6px; }
+.comment-card {
+  background: rgba(255,255,255,0.8);
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+  border: 1px solid rgba(0,0,0,0.02);
+}
+.comment-header { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.comment-avatar {
+  width: 38px; height: 38px;
+  background: linear-gradient(135deg, var(--c-primary), var(--c-secondary));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  color: #fff;
+  flex-shrink: 0;
+}
+.comment-user { font-size: 15px; font-weight: 600; flex: 1; }
+.comment-time { font-size: 12px; color: var(--c-text-light); }
+.comment-tag-row { margin-bottom: 8px; }
+.comment-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  background: #F0F0F5;
+  color: var(--c-text-light);
+  padding: 4px 12px;
+  border-radius: 14px;
+}
+.comment-text { font-size: 15px; line-height: 1.8; color: var(--c-text); margin-bottom: 12px; }
+.comment-meta { display: flex; gap: 16px; font-size: 13px; color: var(--c-text-light); }
+.comment-meta span { display: inline-flex; align-items: center; gap: 4px; }
+.comment-load-tip {
+  text-align: center;
+  font-size: 14px;
+  color: var(--c-text-light);
+  padding: 16px 0 4px;
+}
+.comment-load-tip .arrow-down { animation: bounceDown 2s infinite; display: inline-block; }
+@keyframes bounceDown { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (max-width: 768px) {
+  .comment-container { flex-direction: column; }
+  .comment-form-wrap { flex: auto; }
+  .comment-section { margin: 40px 12px; padding: 32px 16px; border-radius: 20px; }
+}
+/* ========== 页脚 ========== */
+.footer {
+  background: #1E1E2E;
+  color: rgba(255,255,255,0.7);
+  text-align: center;
+  padding: 40px 24px;
+  font-size: 14px;
+  line-height: 2;
+}
+.footer a { color: rgba(255,255,255,0.8); }
+.footer .divider { width: 48px; height: 2px; background: var(--c-primary); margin: 16px auto; border-radius: 2px; }
+@media (max-width: 768px) {
+  .footer { padding: 28px 16px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<!-- 粒子背景 -->
+<canvas id="particle-canvas"></canvas>
+<!-- ========== 1. 导航栏 ========== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="logo">
+      <span class="logo-icon">📖</span>
+      <span class="logo-text">丫丫快播</span>
+    </a>
+    <div class="nav-menu">
+      <a href="#banner">首页</a>
+      <a href="#section-advantage">核心优势</a>
+      <a href="#section-video">精选视频</a>
+      <a href="#section-news">相关资讯</a>
+      <a href="#section-faq">常见问题</a>
+      <a href="#section-comment">评论留言</a>
+    </div>
+  </div>
+</nav>
+<!-- ========== 2. Banner ========== -->
+<section class="banner" id="banner">
+  <div class="banner-container">
+    <div class="banner-left fade-in">
+      <div class="banner-tag">🔥 热门漫画每日更新 <span class="arrow">→</span></div>
+      <h1>丫丫快播<br><span class="highlight">开启次元阅读之旅</span></h1>
+      <p class="banner-desc">汇聚海量正版韩漫与国漫，高清原画在线阅读，个性化智能推荐，多端无缝同步。在这里，发现属于你的下一个心动故事。</p>
+      <div class="banner-pills">
+        <span>平台正版</span>
+        <span>每日更新</span>
+        <span>高清原画</span>
+        <span>多端同步</span>
+        <span>智能推荐</span>
+      </div>
+      <div class="banner-btns">
+        <a href="#section-video" class="btn-primary">🚀 立即开始阅读</a>
+        <a href="#section-advantage" class="btn-secondary">了解更多</a>
+      </div>
+    </div>
+    <div class="banner-right fade-in">
+      <div class="window">
+        <div class="window-top">
+          <span class="window-dot red"></span>
+          <span class="window-dot yellow"></span>
+          <span class="window-dot green"></span>
+          <span class="window-title">丫丫快播 · 阅读中</span>
+        </div>
+        <div class="window-body">
+          <div class="window-side">
+            <div class="app-logo">📖</div>
+            <div class="app-name">咚漫<br>漫画</div>
+          </div>
+          <div class="window-center">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#6C5CE7"/>
+                  <stop offset="100%" stop-color="#FF6B9A"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="60" cy="60" r="50"/>
+              <circle class="ring-value" cx="60" cy="60" r="50"/>
+              <text x="60" y="55" text-anchor="middle" class="ring-center-text">阅读进度</text>
+              <text x="60" y="75" text-anchor="middle" class="ring-center-sub">已读完 76%</text>
+            </svg>
+          </div>
+          <div class="window-stats">
+            <div class="window-stat"><span class="val">5,000+</span><span class="label">部漫画</span></div>
+            <div class="window-stat"><span class="val">5000万</span><span class="label">注册用户</span></div>
+            <div class="window-stat"><span class="val">150+</span><span class="label">每日更新</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========== 3. 核心优势 ========== -->
+<section class="section" id="section-advantage">
+  <div class="section-header fade-in">
+    <h2>为什么选择丫丫快播</h2>
+    <p class="sub">六大核心优势，打造极致阅读体验</p>
+  </div>
+  <div class="advantage-grid">
+    <div class="advantage-card">
+      <div class="adv-icon">📚</div>
+      <h3>海量正版资源</h3>
+      <p>签约5000+部韩漫国漫正版作品，覆盖奇幻、恋爱、悬疑等全品类，独家版权内容持续扩充中。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">⚡</div>
+      <h3>每日持续更新</h3>
+      <p>热门连载作品第一时间同步上线，每日150+部更新，让你永不错过精彩剧情。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">✨</div>
+      <h3>高清原画体验</h3>
+      <p>支持超清原画格式，细节纤毫毕现，配合自研渲染引擎，呈现纸质漫画般的阅读质感。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">🎯</div>
+      <h3>智能推荐引擎</h3>
+      <p>基于AI兴趣模型，打造千人千面的个性化推荐，每次打开都有新惊喜。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">🔄</div>
+      <h3>多端无缝同步</h3>
+      <p>手机、平板、Web端阅读进度实时同步，随时随地接着看。</p>
+    </div>
+    <div class="advantage-card">
+      <div class="adv-icon">💬</div>
+      <h3>活跃社区互动</h3>
+      <p>弹幕评论、社区打卡、深度讨论区，和百万读者一起分享追漫乐趣。</p>
+    </div>
+  </div>
+</section>
+<!-- ========== 4. 精选视频 ========== -->
+<section class="section section-video" id="section-video">
+  <div class="section-header fade-in">
+    <h2>精选视频 <span style="color: var(--c-primary);">· 不容错过</span></h2>
+    <p class="sub">热门漫画PV、名场面盘点、深度解析一网打尽</p>
+  </div>
+  <div class="video-grid" id="video-grid">
+    <!-- 视频卡片由JS渲染 -->
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #6C5CE7, #FF6B9A);">
+        <span class="video-category">🎬 动画化PV</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">02:30</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《女神降临》动画PV</h3>
+        <p class="video-desc">官方公开首支预告，定档2026年秋季，视觉惊艳。</p>
+        <div class="video-meta"><span>👀 52万</span><span>👍 3.2万</span></div>
+        <div class="video-tags"><span class="tag-video">热门</span><span class="tag">PV</span><span class="tag">动画</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #FF6B9A, #FFB347);">
+        <span class="video-category">🎬 名场面</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">04:15</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《看脸时代》泪目时刻</h3>
+        <p class="video-desc">玄硕的成长之路，每个与自我和解的瞬间都令人动容。</p>
+        <div class="video-meta"><span>👀 89万</span><span>👍 5.6万</span></div>
+        <div class="video-tags"><span class="tag-video">情感</span><span class="tag">合集</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #2ED573, #0BB8B8);">
+        <span class="video-category">🎬 对比解析</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">08:42</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《Sweet Home》漫画VS剧版</h3>
+        <p class="video-desc">深度对比漫画与网飞改编的差异，解析两种结局的深层寓意。</p>
+        <div class="video-meta"><span>👀 120万</span><span>👍 7.8万</span></div>
+        <div class="video-tags"><span class="tag-video">解析</span><span class="tag">对比</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #1E1E2E, #44447A);">
+        <span class="video-category">🎬 恐怖故事</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">06:20</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《奇奇怪怪》高能合集</h3>
+        <p class="video-desc">持续高能的恐怖单元剧，每一秒都在挑战你的心理极限。</p>
+        <div class="video-meta"><span>👀 63万</span><span>👍 2.9万</span></div>
+        <div class="video-tags"><span class="tag-video">惊悚</span><span class="tag">合集</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #A29BFE, #6C5CE7);">
+        <span class="video-category">🎬 角色剖析</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">05:10</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《江南美人》美莱与景硕</h3>
+        <p class="video-desc">从相遇到相爱，这对CP的情感线深度解析。</p>
+        <div class="video-meta"><span>👀 34万</span><span>👍 1.8万</span></div>
+        <div class="video-tags"><span class="tag-video">CP</span><span class="tag">恋爱</span></div>
+      </div>
+    </div>
+    <div class="video-card">
+      <div class="video-thumbnail" style="background: linear-gradient(135deg, #FD79A8, #E84393);">
+        <span class="video-category">🎬 幕后揭秘</span>
+        <div class="play-btn">▶</div>
+        <span class="video-duration">03:55</span>
+      </div>
+      <div class="video-info">
+        <h3 class="video-title">《惊悚考试院》创作起源</h3>
+        <p class="video-desc">作者亲述灵感来源，深入韩国考试院文化的幕后故事。</p>
+        <div class="video-meta"><span>👀 27万</span><span>👍 1.2万</span></div>
+        <div class="video-tags"><span class="tag-video">幕后</span><span class="tag">文化</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========== 5. 相关资讯 ========== -->
+<section class="section" id="section-news">
+  <div class="section-header fade-in">
+    <h2>相关资讯</h2>
+    <p class="sub">丫丫快播最新动态与行业消息</p>
+  </div>
+  <div class="section-divider"></div>
+  <div class="news-grid">
+    <div class="news-card">
+      <span class="news-date" data-index="0"></span>
+      <h3 class="news-title">咚漫2026年独家漫画阵容揭晓，多部巨作即将上线</h3>
+      <p class="news-excerpt">丫丫快播今日公布2026年度独家引进片单，涵盖韩漫、国漫等超50部精品作品。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+    <div class="news-card">
+      <span class="news-date" data-index="1"></span>
+      <h3 class="news-title">《女神降临》剧场版动画电影确认制作</h3>
+      <p class="news-excerpt">人气恋爱喜剧《女神降临》官宣剧场版动画化，预计2027年全球上映。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+    <div class="news-card">
+      <span class="news-date" data-index="2"></span>
+      <h3 class="news-title">咚漫AI智能翻译系统升级，同步更精准</h3>
+      <p class="news-excerpt">丫丫快播宣布完成AI翻译引擎迭代升级，韩漫国漫双语同步更流畅自然。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+    <div class="news-card">
+      <span class="news-date" data-index="3"></span>
+      <h3 class="news-title">多部咚漫作品入围国际漫画大赏</h3>
+      <p class="news-excerpt">《奇奇怪怪》《Sweet Home》等咚漫独家作品入围全球漫画界极具分量的奖项评选。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+    <div class="news-card">
+      <span class="news-date" data-index="4"></span>
+      <h3 class="news-title">咚漫联合影视公司打造漫改剧计划</h3>
+      <p class="news-excerpt">丫丫快播宣布与多家头部影视公司达成合作，推进多部热门IP的影视化改编。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+    <div class="news-card">
+      <span class="news-date" data-index="5"></span>
+      <h3 class="news-title">咚漫用户突破8000万，回馈活动启动</h3>
+      <p class="news-excerpt">丫丫快播注册用户正式突破8000万，平台推出限时阅读优惠券礼包感谢读者支持。</p>
+      <a href="#" class="news-link">查看详情 →</a>
+    </div>
+  </div>
+</section>
+<!-- ========== 6. 常见问题 FAQ ========== -->
+<section class="section" id="section-faq">
+  <div class="section-header fade-in">
+    <h2>常见问题解答</h2>
+    <p class="sub">关于丫丫快播热门作品，你想知道的都在这里</p>
+  </div>
+  <div class="faq-grid" id="faq-grid">
+    <div class="faq-card active">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《女神降临》中周珠京的素颜设定有什么深层寓意?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>素颜与前后的形象反差，直观映射社会对女性外貌的双重标准</li>
+          <li>作者Yaongyi借珠京的经历剖析"容貌至上"观念对自我价值的侵蚀</li>
+          <li>珠京通过化妆建立心理防线的过程，折射当代年轻人的社交焦虑</li>
+          <li>素颜情节点最终导向对"真实自我"的接纳，是故事核心主题</li>
+          <li>该设定引发大量读者共鸣，让《女神降临》成为全球热议的社会话题漫画</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《看脸时代》如何以"外貌焦虑"切入韩国校园暴力?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>主角朴玄硕因肥胖体型长期遭受校园霸凌，开篇直接展示暴力场景</li>
+          <li>获得俊美身材后地位置换，揭露校园中"以貌取人"的残酷逻辑</li>
+          <li>作者Park Tae-joon用奇幻设定放大了现实中的外貌歧视现象</li>
+          <li>故事中的角色群像映射了韩国校园的等级秩序与从众心理</li>
+          <li>该作连续多年在韩国漫画榜高居前列，促使社会讨论校园暴力防治</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《Sweet Home》漫画结局与Netflix剧版有哪些关键差异?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>漫画结局中人类与怪物达成微妙共存，而非剧版的人类胜出</li>
+          <li>剧版强化了车贤秀的献身式英雄弧线，漫画更侧重群像生存</li>
+          <li>剧版删减了漫画中大量配角的支线叙事与背景故事</li>
+          <li>怪物化设定在漫画中具有社会学隐喻，剧版更强调视觉效果</li>
+          <li>作者Kim Carnby对剧版改编表示认可，但认为漫画主题更灰暗</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《奇奇怪怪》系列单元故事之间是否存在隐藏关联?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>多个故事中反复出现"红色剪纸"这一视觉符号</li>
+          <li>背景画面隐藏着同一家废弃医院的取景彩蛋</li>
+          <li>作者吴泰锡坦言部分单元剧是其个人童年创伤的投射</li>
+          <li>细心的读者发现时间线存在非线性交叉，如角色在多个故事中登场</li>
+          <li>这种宇宙观构建方式让《奇奇怪怪》超越普通恐怖合集，具有深度解读空间</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《惊悚考试院》通过尹钟植的逃亡揭示了什么社会现状?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>考试院映射韩国城市低收入群体的封闭居住环境与生存压力</li>
+          <li>尹钟植的逃亡象征年轻人对阶层固化的无力反抗与挣扎</li>
+          <li>故事揭露就业市场中"学历决定论"带来的深度精神内耗</li>
+          <li>作者Kim Young-chan采访了数十位考试院住户获取创作素材</li>
+          <li>该作品在韩国引发了对年轻人心理健康问题的广泛反思</li>
+        </ul>
+      </div>
+    </div>
+    <div class="faq-card">
+      <div class="faq-question">
+        <span class="faq-icon">❓</span>
+        <span class="faq-q-text">《江南美人》美莱的自我接纳之旅带给读者什么启发?</span>
+        <span class="faq-chevron">▼</span>
+      </div>
+      <div class="faq-answer">
+        <ul>
+          <li>美莱选择整形是出于自我保护，而非单纯的虚荣</li>
+          <li>都景硕是唯一能看穿外表直接欣赏美莱内在的关键角色</li>
+          <li>故事批判社会对整形者的标签化，同时不回避整形后的心理落差</li>
+          <li>美莱最终接受素颜与过去的自己和解，完成真正的成长弧线</li>
+          <li>该漫画将"美"重新定义为自我认同而非他人评价，引起广泛讨论</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ========== 7. 评论留言 ========== -->
+<section class="comment-section" id="section-comment">
+  <div class="section-header fade-in">
+    <h2>读者评论</h2>
+    <p class="sub">来自丫丫快播用户的声音</p>
+  </div>
+  <div class="section-divider"></div>
+  <div class="comment-container">
+    <div class="comment-form-wrap">
+      <div class="comment-form-card">
+        <input type="text" placeholder="你的昵称">
+        <textarea placeholder="写下你对本站剧集、功能的看法与建议..."></textarea>
+        <button class="comment-submit">↑ 发布留言</button>
+      </div>
+    </div>
+    <div class="comment-list-wrap">
+      <div class="comment-list" id="comment-list"></div>
+      <div class="comment-load-tip">向下滑动查看更多留言 <span class="arrow-down">↓</span></div>
+    </div>
+  </div>
+</section>
+<!-- ========== 8. 页脚 ========== -->
+<footer class="footer">
+  <p>© 2026 丫丫快播 · 正版漫画在线阅读平台</p>
+  <div class="divider"></div>
+  <p>免责声明：本站所有漫画资源均来自网络或用户上传，版权归原作者所有。如有侵犯您的权益，请联系我们处理。</p>
+  <p>本站仅提供作品信息存储服务，不承担任何法律责任。</p>
+  <p style="margin-top: 8px; opacity: 0.6;">—— 让每一部好漫画被看见 ——</p>
+</footer>
+<!-- ========== 结构化数据 & JS ========== -->
+<script>
+// ===== 粒子背景 =====
+(function () {
+  const canvas = document.getElementById('particle-canvas');
+  const ctx = canvas.getContext('2d');
+  let w, h;
+  const particles = [];
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+  const colors = ['rgba(108,92,231,0.15)', 'rgba(255,107,154,0.12)', 'rgba(46,213,115,0.10)'];
+  for (let i = 0; i < 22; i++) {
+    particles.push({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      r: Math.random() * 3 + 1,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: (Math.random() - 0.5) * 0.3,
+      color: colors[Math.floor(Math.random() * colors.length)]
+    });
+  }
+  function animate() {
+    ctx.clearRect(0, 0, w, h);
+    particles.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0 || p.x > w) p.vx *= -1;
+      if (p.y < 0 || p.y > h) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+// ===== 导航栏滚动 =====
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 50);
+});
+// ===== 资讯日期动态生成 =====
+(function () {
+  const newsDates = document.querySelectorAll('.news-date');
+  const now = new Date();
+  // 生成6个近90天内的日期，降序
+  const dates = [];
+  for (let i = 0; i < 6; i++) {
+    const past = new Date(now.getTime() - (i * 7 + Math.floor(Math.random() * 3)) * 86400000);
+    const y = past.getFullYear();
+    const m = String(past.getMonth() + 1).padStart(2, '0');
+    const d = String(past.getDate()).padStart(2, '0');
+    dates.push(`${y}-${m}-${d}`);
+  }
+  newsDates.forEach((el, i) => {
+    el.textContent = dates[i];
+  });
+})();
+// ===== FAQ 手风琴 =====
+(function () {
+  const cards = document.querySelectorAll('.faq-card');
+  cards.forEach((card, index) => {
+    if (index === 0) card.classList.add('active');
+    const q = card.querySelector('.faq-question');
+    q.addEventListener('click', () => {
+      const isActive = card.classList.contains('active');
+      cards.forEach(c => c.classList.remove('active'));
+      if (!isActive) card.classList.add('active');
+      else cards[0].classList.add('active');
+    });
+  });
+})();
+// ===== 评论数据 =====
+const commentData = [
+  { user: '追漫少年', tag: '催更', text: '最近追的《女神降临》更新太慢了！每周等更新好煎熬，求速更！' },
+  { user: '漫画控小鹿', tag: '好评', text: '咚漫的画质真的是业界天花板，每一格都能当壁纸用。' },
+  { user: '夜猫子看漫画', tag: '观点', text: '《看脸时代》的剧情太戳心了，看着玄硕的成长让人感动。' },
+  { user: '韩漫爱好者', tag: '讨论', text: '建议增加夜间模式切换的快捷方式，现在要进设置里改太麻烦。' },
+  { user: '次元行者', tag: '精彩', text: '《Sweet Home》的怪物设计太震撼，作者脑洞真大。' },
+  { user: '漫迷小星', tag: '热门', text: '什么时候能上线更多国漫作品呀？期待平台引进更多优秀作品。' },
+  { user: '纸片人爱好者', tag: '热议', text: '追《奇奇怪怪》真的又怕又想看，审核大大辛苦了。' },
+  { user: '漫画小达人', tag: '好评', text: '咚漫的推荐算法很精准，总能推到我喜欢的类型。' },
+  { user: '看番老阿姨', tag: '观点', text: '《江南美人》的美莱太可爱了，看着她蜕变好欣慰。' },
+  { user: '动漫杂谈家', tag: '理性', text: '平板和手机同步阅读太方便了，在地铁上用手机追，回家平板继续看。' },
+  { user: '追更不熬夜', tag: '催更', text: '求求了，《惊悚考试院》千万别被改编成无脑剧！' },
+  { user: '漫画中的猫', tag: '好评', text: '咚漫的翻译质量一直在线，术语翻译得很到位。' },
+  { user: '次元裂缝', tag: '热门', text: '第一次充会员，感觉太值了，解锁了很多独家作品。' },
+  { user: '漫游者阿哲', tag: '讨论', text: '看漫画的弹幕氛围太好了，大家都在认真讨论剧情。' },
+  { user: '韩剧迷小妹', tag: '热议', text: '《女神降临》里修浩和朱京的互动甜到掉牙！' },
+  { user: '漫画新人类', tag: '好评', text: '漫画加载速度很快，就算是高清原画也不卡顿。' },
+  { user: '二次元小筑', tag: '观点', text: '希望可以增加漫画单行本的购买渠道，想收藏实体书。' },
+  { user: '看漫画的鱼', tag: '精彩', text: '有没有人和我一样半夜追《Sweet Home》不敢去厕所的？' },
+  { user: '漫画家的小粉丝', tag: '讨论', text: '咚漫的社区讨论区简直是快乐源泉，各种神评论。' },
+  { user: '追番小分队', tag: '观点', text: '《看脸时代》里主角的内心独白太有深度了。' },
+  { user: '漫画宇宙', tag: '好评', text: '终于找到能在手机上流畅看韩漫的平台了，之前的体验太糟糕。' },
+  { user: '书虫漫客', tag: '热门', text: '《奇奇怪怪》的单元剧模式很适合碎片时间看。' },
+  { user: '午夜漫画人', tag: '讨论', text: '建议在评论区增加图片回复功能，想发表情包。' },
+  { user: '漫谈生活', tag: '观点', text: '看完《江南美人》陷入了颜值焦虑，但美莱给了我力量。' },
+  { user: '次元旅人', tag: '好评', text: '咚漫的活动奖励太丰富了，白嫖了好多券。' },
+  { user: '漫画星球', tag: '理性', text: '其实比很多同类平台都要良心，广告也不多。' },
+  { user: '看漫小青年', tag: '精彩', text: '《惊悚考试院》的氛围营造绝了，那种窒息感太真实。' },
+  { user: '漫画边缘', tag: '催更', text: '什么时候出《Sweet Home》的漫画续作？等不及了！' },
+  { user: '动漫老司机', tag: '热议', text: '作为老读者，看着咚漫一步步壮大真的很欣慰。' },
+  { user: '漫迷集结号', tag: '讨论', text: '希望审核能放轻松点，有些好的剧情被删减了有点可惜。' },
+  { user: '漫画小天地', tag: '好评', text: '漫画章节之间的衔接很顺滑，阅读体验极佳。' },
+  { user: '追梦二次元', tag: '热门', text: '刚入坑咚漫就被《女神降临》圈粉了。' },
+  { user: '漫画百晓生', tag: '理性', text: '收藏列表里的漫画有提醒功能，再也不怕断更了。' },
+  { user: '番剧评论家', tag: '观点', text: '《看脸时代》的配角塑造也很立体，不脸谱化。' },
+  { user: '漫画宅小Y', tag: '讨论', text: '建议加入漫画配音功能，有时候懒得看字想听内容。' },
+  { user: '看漫画的大熊', tag: '好评', text: '咚漫的页面设计很清爽，没有乱七八糟的弹窗。' },
+  { user: '次元观察员', tag: '精彩', text: '周末在咚漫把《奇奇怪怪》全看完了，意犹未尽。' },
+  { user: '漫画猎人', tag: '热议', text: '朋友推荐的《江南美人》果然不错，一口气追到最新话。' },
+  { user: '漫游世界', tag: '观点', text: '版权意识提高了，现在都愿意为正版付费。' },
+  { user: '漫画心情', tag: '催更', text: '期待咚漫能把更多优秀韩漫带进国内。' },
+  { user: '追漫不迷路', tag: '热门', text: '深夜看完《Sweet Home》睡不着了，来评论区缓缓。' },
+  { user: '漫画观察日记', tag: '好评', text: '用咚漫三年了，看着功能介绍越来越完善。' },
+  { user: '二次元漫客', tag: '讨论', text: '《惊悚考试院》的剧情反转让人措手不及，编剧脑洞太大。' },
+  { user: '漫画小豆', tag: '理性', text: '希望增加漫画字体大小调节，有些对话字体太小。' },
+  { user: '看漫不熬夜', tag: '好评', text: '咚漫的缓存功能很实用，地铁上没有网络也能看。' },
+  { user: '漫画灵魂', tag: '热议', text: '最近上的《女神降临》特别篇真的惊喜了。' },
+  { user: '漫迷小窝', tag: '观点', text: '看漫画学韩语？真的假的，但确实学到了一些生词。' },
+  { user: '漫画时光', tag: '精彩', text: '感觉咚漫的编辑很有眼光，选的漫画都很优质。' },
+  { user: '次元漫谈', tag: '讨论', text: '和闺蜜一起在咚漫追《看脸时代》，分享观后感超开心。' },
+  { user: '漫读人生', tag: '好评', text: '希望平台能加一个"看完打卡"功能，记录自己的阅读历史。' }
+];
+// ===== 渲染评论 =====
+(function () {
+  const container = document.getElementById('comment-list');
+  const tags = ['热议','理性','热门','观点','精彩','讨论','催更','好评'];
+  const now = Date.now();
+  const list = commentData.map((item, i) => {
+    const past = new Date(now - Math.random() * 30 * 86400000);
+    const time = `${past.getFullYear()}-${String(past.getMonth()+1).padStart(2,'0')}-${String(past.getDate()).padStart(2,'0')} ${String(past.getHours()).padStart(2,'0')}:${String(past.getMinutes()).padStart(2,'0')}`;
+    const likes = Math.floor(Math.random() * 1000);
+    const replies = Math.floor(Math.random() * 50);
+    return { ...item, time, likes, replies };
+  });
+  list.sort((a, b) => b.time.localeCompare(a.time));
+  container.innerHTML = list.map(c => `
+    <div class="comment-card">
+      <div class="comment-header">
+        <span class="comment-avatar">${c.user.charAt(0)}</span>
+        <span class="comment-user">${c.user}</span>
+        <span class="comment-time">${c.time}</span>
+      </div>
+      <div class="comment-tag-row">
+        <span class="comment-tag">🏷 ${c.tag}</span>
+      </div>
+      <p class="comment-text">${c.text}</p>
+      <div class="comment-meta">
+        <span>回复</span>
+        <span>👍 ${c.likes}</span>
+        <span>💬 ${c.replies}</span>
+      </div>
+    </div>
+  `).join('');
+})();
+</script>
+<!-- ========== 结构化数据 SEO ========== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "《女神降临》中周珠京的素颜设定有什么深层寓意?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "素颜与前后的形象反差映射社会对女性外貌的双重标准，作者借珠京的经历剖析容貌至上观念对自我价值的侵蚀，最终导向对真实自我的接纳，引发全球读者共鸣。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《看脸时代》如何以外貌焦虑切入韩国校园暴力?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "主角朴玄硕因肥胖遭受校园霸凌，获得俊美身材后地位置换，揭露校园中以貌取人的残酷逻辑，映射韩国校园等级制度，引发社会对校园暴力防治的讨论。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《Sweet Home》漫画结局与Netflix剧版有哪些关键差异?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "漫画结局中人类与怪物达成共存，剧版强化主角英雄线并删减配角支线，漫画更侧重群像生存，两者对人性提出不同思考，作者Kim Carnby认可改编但认为漫画主题更灰暗。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《奇奇怪怪》系列单元故事之间是否存在隐藏关联?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "多个故事共享红色剪纸符号，背景隐藏同一家废弃医院，作者吴泰锡的个人创伤投射形成非线性交叉时间线，这种宇宙观构建让作品超越普通恐怖合集。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《惊悚考试院》通过尹钟植的逃亡揭示了什么社会现状?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "考试院映射低收入群体居住困境，逃亡象征对阶层固化的反抗，揭露就业市场学历决定论带来的精神内耗，作者采访了数十位考试院住户，引发对年轻人心理健康的反思。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "《江南美人》美莱的自我接纳之旅带给读者什么启发?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "美莱整形是自我保护而非虚荣，都景硕看穿外表欣赏内心，故事批判整形标签化，美莱最终与素颜和解，传递真正的美来自自我认同而非他人评价。"
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "丫丫快播精选视频合集",
+  "description": "热门漫画PV、名场面盘点、深度解析视频",
+  "thumbnailUrl": "https://www.dongman.com/thumbnail.jpg",
+  "uploadDate": "2026-04-08",
+  "publisher": {
+    "@type": "Organization",
+    "name": "丫丫快播"
+  },
+  "hasPart": [
+    {
+      "@type": "VideoObject",
+      "name": "《女神降临》动画PV",
+      "description": "官方公开首支预告，定档2026年秋季",
+      "duration": "PT2M30S",
+      "uploadDate": "2026-04-01"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《看脸时代》泪目时刻",
+      "description": "玄硕的成长之路，与自我和解的瞬间",
+      "duration": "PT4M15S",
+      "uploadDate": "2026-03-25"
+    },
+    {
+      "@type": "VideoObject",
+      "name": "《Sweet Home》漫画VS剧版",
+      "description": "深度对比漫画与网飞改编差异",
+      "duration": "PT8M42S",
+      "uploadDate": "2026-03-18"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "丫丫快播2026年独家阵容揭晓",
+  "description": "丫丫快播公布2026年度独家引进片单，涵盖韩漫国漫超50部精品作品",
+  "datePublished": "2026-04-08",
+  "image": "https://www.dongman.com/news2026.jpg",
+  "author": {
+    "@type": "Organization",
+    "name": "丫丫快播"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "丫丫快播"
+  }
+}
+</script>
+</body>
+</html>
